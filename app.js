@@ -6,7 +6,7 @@
 /* ─── 配置 ──────────────────────────────────────────────────────────── */
 const CONFIG = {
   bgMusic: "assets/bgm.mp3", // 背景音乐文件；没有这个文件也不影响页面
-  bgmTitle: "",              // 想手动指定按钮上显示的歌名，填这里；留空就自动读 mp3 里的标题
+  bgmTitle: "Sacred Play Secret Place", // 按钮上显示的歌名；会自动读 mp3 里的标签覆盖它，读不到就用这里
   volume: 0.6,               // 音量 0 ~ 1
   hoverDelay: 110,           // 鼠标悬停多久后播放实况（毫秒）
   defaultLocation: "广东"     // 没写 location 时显示的默认地区
@@ -217,7 +217,8 @@ function initMusic() {
   let enabled = true;
   let blocked = false; // 被浏览器自动播放策略拦住时为 true
   let unavailable = false; // 音频文件不存在或无法解码
-  let songTitle = CONFIG.bgmTitle || ""; // 按钮上显示的歌名
+  let songTitle = ""; // 从 mp3 里自动读到的歌名
+  const fallbackTitle = CONFIG.bgmTitle || ""; // 读不到时用的名字
 
   function paint() {
     btn.classList.toggle("is-on", enabled && !blocked && !unavailable);
@@ -232,9 +233,10 @@ function initMusic() {
       return;
     }
 
-    label.textContent = songTitle || "音乐";
+    const name = songTitle || fallbackTitle;
+    label.textContent = name || "音乐";
     const hint = !enabled ? "开启背景音乐" : blocked ? "浏览器拦截了自动播放，点页面任意处开始" : "关闭背景音乐";
-    btn.title = songTitle ? songTitle + " · " + hint : hint;
+    btn.title = name ? name + " · " + hint : hint;
   }
 
   function play() {

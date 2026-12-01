@@ -144,9 +144,9 @@ p {
   color: var(--green);
 }
 
-/* 歌名可能很长，超了就省略号 */
+/* 歌名可能很长，收得够宽让常见歌名能完整显示，超长才省略 */
 .music-label {
-  max-width: 11em;
+  max-width: 20em;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -189,9 +189,9 @@ p {
 .section-title h2 {
   position: relative;
   padding-left: 20px;
-  font-size: 2.4rem;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  font-size: 3.1rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
   font-weight: 700;
 }
 
@@ -209,7 +209,7 @@ p {
 
 .section-title .count {
   color: var(--muted);
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   font-family: var(--mono);
 }
 
@@ -239,15 +239,16 @@ p {
   display: block;
   font-family: var(--mono);
   color: var(--muted);
-  font-size: 1.15rem;
-  letter-spacing: 0.06em;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
 }
 
 .post-text {
   margin-top: 14px;
   color: var(--body);
-  font-size: 1.3rem;
-  line-height: 1.8;
+  font-size: 1.42rem;
+  line-height: 1.85;
   white-space: pre-line;
   overflow-wrap: anywhere; /* 长链接、连续英文不会把卡片撑宽 */
 }
@@ -334,12 +335,12 @@ p {
 .post-foot {
   display: inline-block;
   margin-top: 18px;
-  padding: 6px 16px;
+  padding: 5px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
   font-family: var(--mono);
   color: var(--muted);
-  font-size: 1.05rem;
+  font-size: 0.88rem;
   letter-spacing: 0.04em;
 }
 
@@ -364,12 +365,12 @@ p {
 
   .music-label {
     display: block;
-    max-width: 8.5em;
+    max-width: 62vw;
     font-size: 0.8rem;
   }
 
   .section-title h2 {
-    font-size: 2rem;
+    font-size: 2.35rem;
     padding-left: 17px;
   }
 
@@ -378,11 +379,17 @@ p {
   }
 
   .post-text {
-    font-size: 1.18rem;
+    font-size: 1.26rem;
+    line-height: 1.8;
   }
 
   .post-date {
-    font-size: 1.05rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+  }
+
+  .post-foot {
+    font-size: 0.84rem;
   }
 }
 
