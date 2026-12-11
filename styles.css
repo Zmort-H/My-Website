@@ -1,275 +1,148 @@
-/* ══════════════════════════════════════════════════════════════
-   styles.css —— 全站样式
-   改颜色改字号都在这个文件里；不想动样式的话可以完全不打开它
-   ══════════════════════════════════════════════════════════════ */
-
-/* ───────── 1. 主题变量（亮色） ───────── */
 :root {
-  --bg: #f6f4ef;
-  --card: #fffefa;
-  --text: #1c1e19;
-  --muted: #74766e;
-  --line: #e4e1d8;
-  --green: #3f5d46;
-  --green-dark: #304a37;
-  --body: #4f524b;
-  --mono: Consolas, monospace;
-  --radius: 20px;
-  --shadow-sm: 0 1px 2px rgba(28, 30, 25, 0.05);
-  --shadow-md: 0 1px 2px rgba(28, 30, 25, 0.04), 0 12px 32px rgba(28, 30, 25, 0.07);
-  --shadow-lg: 0 2px 6px rgba(28, 30, 25, 0.07), 0 20px 44px rgba(28, 30, 25, 0.12);
-  --glass: rgba(255, 254, 250, 0.82);
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --line: rgba(0, 0, 0, 0.08);
+  --chip: rgba(0, 0, 0, 0.045);
+  --accent: #0071e3;
+  --radius: 18px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   color-scheme: light dark;
 }
 
-/* ───────── 2. 基础重置 ───────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --card: #1c1c1e;
+    --text: #f5f5f7;
+    --text-2: #86868b;
+    --line: rgba(255, 255, 255, 0.12);
+    --chip: rgba(255, 255, 255, 0.08);
+    --accent: #0a84ff;
+    --shadow: none;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  color: var(--text);
   background: var(--bg);
-  line-height: 1.7;
-  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-/* 页面背景的光晕 */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(620px 420px at 10% -5%, rgba(63, 93, 70, 0.12), transparent 60%),
-    radial-gradient(720px 520px at 105% 18%, rgba(63, 93, 70, 0.09), transparent 60%),
-    radial-gradient(500px 380px at 50% 110%, rgba(63, 93, 70, 0.06), transparent 60%);
+h1,
+p {
+  margin: 0;
 }
 
 ::selection {
-  background: var(--green);
-  color: var(--bg);
-}
-
-h2,
-p {
-  margin: 0;
+  background: var(--accent);
+  color: #fff;
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
 ::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border-radius: 999px;
-  border: 2px solid var(--bg);
+  background: rgba(127, 127, 127, 0.35);
+  border-radius: 99px;
+  border: 3px solid transparent;
+  background-clip: content-box;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
-}
-
-/* ───────── 3. 页面容器 ───────── */
 .page {
-  width: min(100% - 40px, 880px);
+  width: min(100% - 44px, 680px);
   margin: 0 auto;
 }
 
-.daily {
-  padding: 64px 0 80px;
-}
-
-/* ───────── 3.1 右上角音乐开关 ───────── */
-.music-toggle {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 50;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 14px 7px 11px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--glass);
-  color: var(--muted);
-  font: inherit;
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  transition: color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-}
-
-.music-toggle:hover {
-  color: var(--text);
-  border-color: rgba(63, 93, 70, 0.35);
-}
-
-.music-toggle:active {
-  transform: scale(0.96);
-}
-
-.music-toggle svg {
-  width: 17px;
-  height: 17px;
-  fill: currentColor;
-  flex: none;
-}
-
-/* 关闭时划一道斜线 */
-.music-toggle .slash {
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.music-toggle.is-off .slash {
-  opacity: 1;
-}
-
-/* 播放中：图标带一点呼吸感 */
-.music-toggle.is-on {
-  color: var(--green);
-}
-
-/* 歌名可能很长，收得够宽让常见歌名能完整显示，超长才省略 */
-.music-label {
-  max-width: 20em;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-@keyframes music-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
-}
-
-.music-toggle.is-on svg path {
-  animation: music-pulse 2.4s ease-in-out infinite;
-}
-
-/* 被浏览器拦截自动播放时，提示用户点一下 */
-.music-toggle.is-blocked .music-label {
-  color: var(--text);
-}
-
-/* 没有音乐文件时，按钮变淡但仍可见，方便发现问题 */
-.music-toggle.is-unavailable {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.music-toggle.is-unavailable:hover {
-  color: var(--muted);
-  border-color: var(--line);
-}
-
-/* ───────── 4. 板块标题 ───────── */
-.section-title {
+.head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 26px;
+  padding: 72px 0 26px;
 }
 
-.section-title h2 {
-  position: relative;
-  padding-left: 20px;
-  font-size: 3.1rem;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+.head h1 {
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  line-height: 1.1;
   font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
-/* 标题左侧的绿色竖条 */
-.section-title h2::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.14em;
-  bottom: 0.14em;
-  width: 6px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, var(--green), var(--green-dark));
+.head p {
+  flex: none;
+  font-size: 0.9375rem;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
 }
 
-.section-title .count {
-  color: var(--muted);
-  font-size: 0.95rem;
-  font-family: var(--mono);
-}
-
-/* ───────── 5. 动态卡片 ───────── */
 .posts {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: grid;
+  gap: 14px;
+  padding-bottom: 88px;
 }
 
 .post {
-  padding: 28px;
+  padding: 24px 26px;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--card);
-  box-shadow: var(--shadow-md);
-  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s ease;
 }
 
 .post:hover {
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-3px);
-  border-color: rgba(63, 93, 70, 0.28);
+  border-color: rgba(127, 127, 127, 0.35);
+}
+
+.post > :first-child {
+  margin-top: 0;
 }
 
 .post-date {
   display: block;
-  font-family: var(--mono);
-  color: var(--muted);
-  font-size: 0.95rem;
+  margin-top: 14px;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
 }
 
 .post-text {
-  margin-top: 14px;
-  color: var(--body);
-  font-size: 1.42rem;
-  line-height: 1.85;
+  font-size: 1.0625rem;
+  line-height: 1.7;
   white-space: pre-line;
-  overflow-wrap: anywhere; /* 长链接、连续英文不会把卡片撑宽 */
+  overflow-wrap: anywhere;
 }
 
-/* 普通图片 / 完整视频 */
+.post-text:empty {
+  display: none;
+}
+
 .post-image,
 .post-video {
   display: block;
   width: 100%;
-  margin-top: 18px;
-  border-radius: 16px;
+  margin-top: 16px;
+  border-radius: 12px;
 }
 
 .post-image {
   height: auto;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.post:hover .post-image {
-  transform: scale(1.01);
-  box-shadow: var(--shadow-sm);
 }
 
 .post-video {
@@ -278,11 +151,10 @@ p {
   background: #000;
 }
 
-/* ───────── 6. 实况图片：静态帧 + 短视频 ───────── */
 .live {
   position: relative;
-  margin-top: 18px;
-  border-radius: 16px;
+  margin-top: 16px;
+  border-radius: 12px;
   overflow: hidden;
   background: #000;
   -webkit-touch-callout: none;
@@ -304,7 +176,7 @@ p {
   object-fit: cover;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.22s ease;
+  transition: opacity 0.2s ease;
 }
 
 .live.is-playing video {
@@ -313,17 +185,16 @@ p {
 
 .live-badge {
   position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 3px 11px;
-  border-radius: 999px;
-  background: rgba(18, 19, 15, 0.5);
+  top: 10px;
+  left: 10px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.45);
   color: #fff;
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   transition: opacity 0.2s ease;
 }
 
@@ -331,89 +202,22 @@ p {
   opacity: 0;
 }
 
-/* ───────── 7. 底部地区标签 ───────── */
-.post-foot {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 5px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-family: var(--mono);
-  color: var(--muted);
-  font-size: 0.88rem;
-  letter-spacing: 0.04em;
-}
 
-/* ───────── 8. 窄屏适配 ───────── */
 @media (max-width: 600px) {
   .page {
     width: calc(100% - 32px);
   }
 
-  .daily {
-    padding: 70px 0 56px;
-  }
-
-  /* 小屏保留歌名，但收窄，避免和标题挤在一起 */
-  .music-toggle {
-    top: 14px;
-    right: 14px;
-    padding: 7px 11px;
-    gap: 6px;
-    max-width: calc(100% - 28px);
-  }
-
-  .music-label {
-    display: block;
-    max-width: 62vw;
-    font-size: 0.8rem;
-  }
-
-  .section-title h2 {
-    font-size: 2.35rem;
-    padding-left: 17px;
+  .head {
+    padding: 60px 0 20px;
   }
 
   .post {
-    padding: 20px;
+    padding: 18px 18px 20px;
+    border-radius: 16px;
   }
 
   .post-text {
-    font-size: 1.26rem;
-    line-height: 1.8;
-  }
-
-  .post-date {
-    font-size: 0.9rem;
-    letter-spacing: 0.1em;
-  }
-
-  .post-foot {
-    font-size: 0.84rem;
-  }
-}
-
-/* ───────── 9. 暗色模式 ───────── */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141511;
-    --card: #1b1d18;
-    --text: #f0eee7;
-    --muted: #a2a59b;
-    --line: #30332b;
-    --green: #a9c9a2;
-    --green-dark: #c2dabc;
-    --body: #c7c9c1;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
-    --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.2), 0 12px 32px rgba(0, 0, 0, 0.25);
-    --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.25), 0 20px 44px rgba(0, 0, 0, 0.35);
-    --glass: rgba(27, 29, 24, 0.82);
-  }
-
-  body::before {
-    background:
-      radial-gradient(620px 420px at 10% -5%, rgba(169, 201, 162, 0.08), transparent 60%),
-      radial-gradient(720px 520px at 105% 18%, rgba(169, 201, 162, 0.06), transparent 60%),
-      radial-gradient(500px 380px at 50% 110%, rgba(169, 201, 162, 0.05), transparent 60%);
+    font-size: 1rem;
   }
 }
