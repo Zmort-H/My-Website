@@ -1,1 +1,256 @@
-__INDEX_CONTENT_PLACEHOLDER__
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>群星环绕的远古星球</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{
+  --gold:#f2d28c; --gold-2:#e4bd6c; --ink:#f1f3f8;
+  --serif:'Noto Serif SC','Songti SC','STSong','Noto Serif CJK SC',serif;
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:#040817;}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;touch-action:none;}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;outline:none;}
+#scene:active{cursor:grabbing;}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:2;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 46%, rgba(0,0,0,0) 52%, rgba(2,4,14,.5) 100%),
+    linear-gradient(180deg, rgba(3,6,18,.46) 0%, rgba(3,6,18,0) 15%, rgba(3,6,18,0) 76%, rgba(3,6,18,.62) 100%);
+}
+#ui{position:fixed;inset:0;z-index:5;pointer-events:none;}
+button{font-family:inherit;pointer-events:auto;}
+
+/* ---------- top left header ---------- */
+#hud{position:absolute;top:26px;left:32px;right:32px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;}
+.brand{display:flex;align-items:flex-start;gap:14px;}
+.logo{width:54px;height:54px;flex:none;margin-top:2px;filter:drop-shadow(0 0 10px rgba(240,210,140,.28));}
+.titles h1{font-family:var(--serif);font-weight:600;font-size:clamp(19px,2.1vw,28px);letter-spacing:.16em;color:#f4f1e6;text-shadow:0 2px 18px rgba(0,0,0,.55);white-space:nowrap;}
+.chapter{margin-top:9px;font-size:10px;letter-spacing:.36em;color:rgba(230,228,218,.62);white-space:nowrap;}
+.status{margin-left:68px;margin-top:16px;transition:opacity .45s ease, transform .45s ease;}
+.status.hidden{opacity:0;transform:translateY(-8px);}
+.status-label{font-family:var(--serif);font-size:15px;letter-spacing:.18em;color:#f3eedd;text-shadow:0 1px 10px rgba(0,0,0,.6);}
+.keys{margin-top:7px;font-size:10.5px;letter-spacing:.1em;color:rgba(228,233,244,.62);white-space:nowrap;}
+.keys b{font-weight:500;color:rgba(244,236,214,.88);}
+
+/* ---------- top right controls ---------- */
+#controls{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:9px;}
+.pill{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(9,15,34,.46);color:#e7eaf3;font-size:12.5px;letter-spacing:.06em;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .25s,border-color .25s,color .25s,transform .15s;white-space:nowrap;}
+.pill:hover{background:rgba(34,48,88,.62);border-color:rgba(255,255,255,.32);}
+.pill:active{transform:scale(.96);}
+.pill .ic{width:15px;height:15px;opacity:.9;}
+.pill.on{border-color:rgba(240,210,140,.65);color:#f6e3b4;background:rgba(48,40,22,.5);}
+
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+.ic.fill{fill:currentColor;stroke:none;}
+
+/* ---------- info panel ---------- */
+#info{position:absolute;left:34px;bottom:132px;max-width:320px;pointer-events:none;}
+#info.anim{animation:infoIn .6s cubic-bezier(.2,.7,.2,1) both;}
+@keyframes infoIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.28em;color:rgba(232,233,238,.7);}
+.eyebrow i{display:block;width:26px;height:1px;background:rgba(255,255,255,.55);}
+#info h2{margin-top:14px;font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.4vw,44px);letter-spacing:.14em;color:#f8f5ea;text-shadow:0 2px 22px rgba(0,0,0,.6);line-height:1.15;}
+#info p{margin-top:14px;font-size:13px;line-height:2.05;letter-spacing:.09em;color:rgba(230,235,246,.8);text-shadow:0 1px 8px rgba(0,0,0,.6);}
+#info p span{display:block;}
+
+/* ---------- bottom nav ---------- */
+#nav{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;max-width:calc(100vw - 36px);}
+.bar{display:none;align-items:center;gap:2px;padding:6px;border-radius:999px;background:rgba(8,13,30,.58);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 34px rgba(0,0,0,.35);overflow-x:auto;max-width:100%;scrollbar-width:none;}
+.bar::-webkit-scrollbar{display:none;}
+.bar.on{display:flex;}
+.tab{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:none;border-radius:999px;background:transparent;color:rgba(232,236,246,.78);font-size:12.5px;letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap;flex:none;}
+.tab:hover{color:#fff;background:rgba(255,255,255,.09);}
+.tab.active{background:linear-gradient(180deg,#f8e1a2,#e6c26f);color:#2a1e07;font-weight:600;box-shadow:0 2px 14px rgba(240,205,120,.35);}
+.tab .num{font-size:10px;opacity:.55;margin-right:1px;letter-spacing:0;}
+.tab.active .num{opacity:.7;}
+#modeBar .tab{height:31px;padding:0 13px;font-size:12px;}
+.sep{width:1px;height:18px;background:rgba(255,255,255,.16);margin:0 5px;flex:none;}
+#btnFull{position:absolute;right:30px;bottom:30px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(9,15,34,.46);color:#e3e8f3;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .2s;pointer-events:auto;}
+#btnFull:hover{background:rgba(34,48,88,.62);}
+
+/* ---------- loader ---------- */
+#loader{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%, #0a1330 0%, #040817 62%, #02040d 100%);transition:opacity .9s ease;pointer-events:none;}
+#loader.hide{opacity:0;}
+#loader .ring{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.12);border-top-color:var(--gold);animation:spin 1.1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+#loader h2{margin-top:24px;font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:.34em;color:#f1ebda;padding-left:.34em;}
+#loader p{margin-top:11px;font-size:10px;letter-spacing:.36em;color:rgba(214,222,240,.5);}
+#loader .err{margin-top:18px;max-width:80vw;font-size:12px;line-height:1.8;color:#f0a8a8;text-align:center;}
+
+@media (max-width: 820px){
+  #hud{top:16px;left:16px;right:16px;flex-direction:column;align-items:flex-start;gap:12px;}
+  #controls{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;max-width:100%;}
+  .logo{width:36px;height:36px;}
+  .brand{gap:9px;}
+  .titles h1{font-size:17px;letter-spacing:.1em;}
+  .chapter{font-size:8px;letter-spacing:.26em;margin-top:6px;}
+  .status{margin-left:0;margin-top:0;}
+  .status-label{font-size:13px;}
+  .keys{font-size:9px;letter-spacing:.02em;white-space:normal;line-height:1.8;}
+  .pill{height:32px;padding:0 10px;font-size:11px;gap:5px;}
+  .pill .ic{width:13px;height:13px;}
+  #info{left:18px;bottom:142px;max-width:74vw;}
+  #info h2{font-size:27px;margin-top:10px;}
+  #info p{font-size:11.5px;margin-top:10px;line-height:1.95;}
+  .eyebrow{font-size:9px;}
+  #nav{bottom:12px;max-width:calc(100vw - 20px);}
+  .bar{padding:5px;}
+  .tab{height:32px;padding:0 10px;font-size:11.5px;}
+  #btnFull{display:none;}
+  #loader h2{font-size:17px;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="scene"></canvas>
+<div id="fx"></div>
+
+<!-- ===== svg icon sprite ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-overview" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.2"/><ellipse cx="12" cy="12" rx="10.6" ry="4.1" transform="rotate(-24 12 12)"/><circle cx="19.6" cy="6.2" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-cherry" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="2.7"/><circle cx="16.4" cy="11.4" r="2.2"/><circle cx="14.7" cy="16.1" r="2.2"/><circle cx="9.3" cy="16.1" r="2.2"/><circle cx="7.6" cy="11.4" r="2.2"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8"/><path d="M12 5.4L9.7 3.6M12 5.4l2.3-1.8M12 18.6l-2.3 1.8M12 18.6l2.3 1.8"/></symbol>
+    <symbol id="i-desert" viewBox="0 0 24 24"><path d="M3 20c2.2-3.6 5.6-3.8 8-1 2-2.8 5.6-2.8 8 1"/><path d="M9.5 14V8l3-2 3 2v6"/><path d="M11.2 14v-3h2.4v3"/></symbol>
+    <symbol id="i-forest" viewBox="0 0 24 24"><path d="M12 3l4.4 6.8h-2.5L17 15.8H7l3.1-6H7.6z"/><path d="M12 15.8V21"/></symbol>
+    <symbol id="i-inlandsea" viewBox="0 0 24 24"><path d="M3 8.5c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 3 1.6 4.5 0"/><path d="M3 13.5c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 3 1.6 4.5 0"/><path d="M3 18.5c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 3 1.6 4.5 0"/></symbol>
+    <symbol id="i-danxia" viewBox="0 0 24 24"><path d="M2 19l5.5-9 3.6 5 3.4-8 4.4 8 1.6-3.4L22 19z"/><path d="M5 15.5h15" opacity=".55"/></symbol>
+    <symbol id="i-islands" viewBox="0 0 24 24"><path d="M2.5 16.5c2-4.6 5-4.8 7-1 1-3 3.8-3.2 6 0"/><path d="M2 20c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0"/><circle cx="18.4" cy="7.4" r="2.1"/></symbol>
+    <symbol id="i-tundra" viewBox="0 0 24 24"><path d="M12 20V9"/><path d="M12 12.2c-2-1-3.4-2.8-3.8-5.6 2 .5 3.3 2 3.8 4"/><path d="M12 12.2c2-1 3.4-2.8 3.8-5.6-2 .5-3.3 2-3.8 4"/><path d="M5.5 20h13"/></symbol>
+    <symbol id="i-ruins" viewBox="0 0 24 24"><path d="M4 20.5h16M5.5 17.5h13"/><path d="M7.2 17.5V8M12 17.5V5.6M16.8 17.5V9"/><path d="M5.2 8h4M10 5.6h4M14.8 9h4"/></symbol>
+    <symbol id="i-waterfall" viewBox="0 0 24 24"><path d="M5 4h8.6v5.2c0 4-2 7-4.3 11"/><path d="M13.6 9.2c2 .5 4 2 5 5"/><path d="M3 20.2c1.5-1 3-1 4.5 0s3 1 4.5 0"/></symbol>
+    <symbol id="i-lake" viewBox="0 0 24 24"><path d="M12 3.6c3 4 5.2 6.6 5.2 9.7a5.2 5.2 0 01-10.4 0c0-3.1 2.2-5.7 5.2-9.7z"/><path d="M9.4 14.2c.9 1.3 2.2 1.9 3.8 1.8" opacity=".65"/></symbol>
+    <symbol id="i-bird" viewBox="0 0 24 24"><path d="M2.5 14.5c3.2-1 6.2-3.2 9.5-7.2 3.3 4 6.3 6.2 9.5 7.2-4-.6-6.7 0-9.5 2.6-2.8-2.6-5.5-3.2-9.5-2.6z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.2 12S6 5.6 12 5.6 21.8 12 21.8 12 18 18.4 12 18.4 2.2 12 2.2 12z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+    <symbol id="i-wing" viewBox="0 0 24 24"><path d="M4 12h14M13 6.5l6 5.5-6 5.5"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.2h10.4a3.6 3.6 0 00.4-7.2A5.1 5.1 0 008.2 9.6 4.3 4.3 0 007 18.2z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.6 8.6 0 019.4 3.8a8.6 8.6 0 1010.8 10.8z"/></symbol>
+    <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4.2 15.5a8.2 8.2 0 1115.6 0"/><path d="M12 15.5l4.2-4.6"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V3.5"/><path d="M6 4.5h11.5l-2.6 3.8 2.6 3.8H6"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9.5V4h5.5M20 9.5V4h-5.5M4 14.5V20h5.5M20 14.5V20h-5.5"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===== ui ===== -->
+<div id="ui">
+  <header id="hud">
+    <div>
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 64 64" fill="none" stroke="#e6c98f" stroke-width="1.7" stroke-linecap="round">
+          <ellipse cx="31" cy="34" rx="25" ry="9.5" transform="rotate(-28 31 34)"/>
+          <circle cx="31" cy="34" r="12.5"/>
+          <path d="M31 22.5c4.5 5.5 3.6 16.5-2.5 22" opacity=".55"/>
+          <path d="M47.5 8.5l1.9 5.8 5.8 1.9-5.8 1.9-1.9 5.8-1.9-5.8-5.8-1.9 5.8-1.9z" fill="#f4dfa8" stroke="none"/>
+          <circle cx="12.5" cy="15.5" r="1.5" fill="#f4dfa8" stroke="none"/>
+          <circle cx="55" cy="30" r="1.1" fill="#f4dfa8" stroke="none"/>
+        </svg>
+        <div class="titles">
+          <h1>群星环绕的远古星球</h1>
+          <div class="chapter">CHAPTER 01 · ANCIENT PLANET</div>
+        </div>
+      </div>
+      <div id="status" class="status hidden">
+        <div id="statusLabel" class="status-label">飞往 · 樱花岛</div>
+        <div class="keys"><b>W/S</b> 变速&nbsp;&nbsp; <b>A/D</b> 转向&nbsp;&nbsp; <b>Q/E</b> 升降&nbsp;&nbsp; <b>Shift</b> 俯冲&nbsp;&nbsp; <b>空格</b> 跳跃</div>
+      </div>
+    </div>
+
+    <div id="controls">
+      <button class="pill" id="btnWeather"></button>
+      <button class="pill" id="btnTime"></button>
+      <button class="pill" id="btnSpeed"><svg class="ic"><use href="#i-speed"/></svg><span>1×</span></button>
+      <button class="pill" id="btnTour"><svg class="ic"><use href="#i-flag"/></svg><span>游览模式</span></button>
+    </div>
+  </header>
+
+  <section id="info">
+    <div class="eyebrow"><i></i><span id="infoIdx">01 / 12 — OVERVIEW</span></div>
+    <h2 id="infoTitle">星球全景</h2>
+    <p id="infoDesc"><span>星环掠过雪峰与林海，</span><span>一座小镇依水而生。</span></p>
+  </section>
+
+  <nav id="nav">
+    <div class="bar" id="modeBar">
+      <button class="tab" data-sub="bird"><span class="num">1</span>鸟瞰</button>
+      <button class="tab" data-sub="first"><span class="num">2</span>第一人称</button>
+      <button class="tab" data-sub="side"><span class="num">3</span>侧翼</button>
+      <span class="sep"></span>
+      <button class="tab" id="btnEndCruise">结束巡航</button>
+      <button class="tab" id="btnExit">退出</button>
+    </div>
+    <div class="bar on" id="lmBar"></div>
+  </nav>
+
+  <button id="btnFull" title="全屏"><svg class="ic"><use href="#i-full"/></svg></button>
+</div>
+
+<div id="loader">
+  <div class="ring"></div>
+  <h2>群星环绕的远古星球</h2>
+  <p>GENERATING ANCIENT PLANET</p>
+</div>
+<script>
+setTimeout(function(){
+  if (window.__app) return;
+  var el = document.getElementById('loader');
+  if (el && !el.querySelector('.err')){
+    var d = document.createElement('div');
+    d.className = 'err';
+    d.textContent = '正在加载… 若长时间没有反应，请刷新页面，或换用系统浏览器打开';
+    el.appendChild(d);
+  }
+}, 9000);
+</script>
+
+<script>
+(function(){
+  var CHUNKS = 5;
+  function fail(msg){
+    var el = document.getElementById('loader');
+    if (!el) return;
+    var d = el.querySelector('.err') || document.createElement('div');
+    d.className = 'err';
+    d.textContent = msg;
+    if (!d.parentNode) el.appendChild(d);
+  }
+  function load(i){
+    return fetch('js/p' + i + '.txt').then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    });
+  }
+  try {
+    if (typeof DecompressionStream === 'undefined') {
+      fail('当前浏览器版本过旧（需要 Chrome 80+ / Edge 80+ / Safari 16.4+），请换用系统浏览器打开');
+      return;
+    }
+    var jobs = [];
+    for (var i = 0; i < CHUNKS; i++) jobs.push(load(i));
+    Promise.all(jobs).then(function(parts){
+      var b64 = parts.join('').replace(/\s+/g, '');
+      var raw = atob(b64);
+      var bytes = new Uint8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+      var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return new Response(stream).text();
+    }).then(function(code){
+      var s = document.createElement('script');
+      s.textContent = code;
+      document.body.appendChild(s);
+    }).catch(function(e){
+      console.error(e);
+      fail('脚本加载失败：' + (e && e.message ? e.message : e) + '，请刷新重试');
+    });
+  } catch (e) { fail('脚本加载失败：' + e); }
+})();
+</script>
+</body>
+</html>
